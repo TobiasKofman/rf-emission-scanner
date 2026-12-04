@@ -44,9 +44,8 @@ class SerialSink:
 
         ser = serial.Serial()
         ser.port, ser.baudrate, ser.write_timeout = self.port, self.baud, 1.0
-        # keep DTR/RTS low, toggling them resets most ESP dev boards
-        ser.dtr = False
-        ser.rts = False
+        # leave DTR/RTS as the OS sets them on open. setting both False here makes pyserial
+        # drop DTR before RTS, which pulls EN low for a moment and resets ESP dev boards
         ser.open()
         return ser
 
